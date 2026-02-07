@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ranya — Read This With Me</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{
+margin:0;
+background:#0b0c14;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto;
+color:#f5f5f7;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+overflow:hidden;
+}
+
+/* soft glow */
+body:before{
+content:"";
+position:fixed;
+inset:0;
+background:
+radial-gradient(circle at 30% 20%, rgba(255,80,140,.18), transparent 40%),
+radial-gradient(circle at 70% 80%, rgba(255,80,140,.14), transparent 45%);
+filter:blur(60px);
+z-index:0;
+}
+
+.box{
+max-width:640px;
+width:100%;
+background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.02));
+border-radius:28px;
+padding:38px 28px;
+border:1px solid rgba(255,255,255,.14);
+box-shadow:0 50px 140px rgba(0,0,0,.75);
+z-index:2;
+position:relative;
+}
+
+.step{
+display:none;
+animation:fade .7s ease;
+}
+
+.step.active{display:block;}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(16px) scale(.98)}
+to{opacity:1; transform:none}
+}
+
+.tag{
+font-size:12px;
+letter-spacing:1px;
+opacity:.6;
+margin-bottom:10px;
+}
+
+.title{
+font-size:24px;
+color:#ff6fa5;
+margin-bottom:14px;
+font-weight:600;
+}
+
+.text{
+font-size:18px;
+line-height:1.95;
+}
+
+button{
+margin-top:26px;
+padding:16px;
+border-radius:16px;
+border:none;
+background:#ff4d88;
+color:white;
+font-size:17px;
+font-weight:700;
+width:100%;
+transition:.25s;
+}
+
+button:active{transform:scale(.97)}
+
+input{
+margin-top:18px;
+padding:15px;
+width:100%;
+border-radius:14px;
+border:none;
+font-size:16px;
+}
+
+canvas{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:1;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fw"></canvas>
+
+<div class="box">
+
+<div class="step active">
+<div class="tag">START</div>
+<div class="title">Ranya</div>
+<div class="text">
+This is not a text message.<br>
+Walk this with me — one step at a time.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">MEMORY</div>
+<div class="title">Benne Dosa Day</div>
+<div class="text">
+We sat there for hours.<br>
+It honestly felt like minutes.<br><br>
+That’s when it clicked for me —<br>
+you are not just someone I like.<br>
+You are someone I feel.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">WHAT I NOTICE</div>
+<div class="title">You</div>
+<div class="text">
+You care about people — naturally.<br>
+Not for show.<br><br>
+When you say<br>
+“talk to me — help me understand”<br>
+you actually mean it.<br><br>
+That’s rare.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">MOMENT</div>
+<div class="title">Marine Drive</div>
+<div class="text">
+No big plan.<br>
+No big event.<br><br>
+Just sitting there with you.<br><br>
+And somehow<br>
+that was enough.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">HOW IT FEELS</div>
+<div class="title">With You</div>
+<div class="text">
+I feel calm.<br>
+I feel happy.<br>
+I feel alive in the moment.<br><br>
+Time becomes lighter.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">TRUTH</div>
+<div class="title">Simple Words</div>
+<div class="text">
+I love you.<br>
+I admire you.<br><br>
+No fancy lines.<br>
+Just real ones.
+</div>
+</div>
+
+<div class="step">
+<div class="tag">QUESTION</div>
+<div class="title">Your Answer</div>
+<div class="text">
+Will you be my Valentine?
+</div>
+
+<input id="ans" placeholder="type YES">
+<button onclick="checkYes()">Submit Answer</button>
+</div>
+
+<button onclick="nextStep()" id="nextBtn">Next</button>
+
+</div>
+
+<script>
+let i=0;
+let steps=document.querySelectorAll(".step");
+let nextBtn=document.getElementById("nextBtn");
+
+function nextStep(){
+if(i<steps.length-1){
+steps[i].classList.remove("active");
+i++;
+steps[i].classList.add("active");
+if(i===steps.length-1){nextBtn.style.display="none";}
+}
+}
+
+function checkYes(){
+let v=document.getElementById("ans").value.toLowerCase().trim();
+if(v==="yes"){
+launchFireworks();
+}
+}
+
+/* better fireworks */
+let c=document.getElementById("fw");
+let ctx=c.getContext("2d");
+c.width=innerWidth;
+c.height=innerHeight;
+
+let parts=[];
+
+function launchFireworks(){
+c.style.display="block";
+for(let k=0;k<8;k++){
+let x=Math.random()*c.width;
+let y=100+Math.random()*300;
+for(let i=0;i<80;i++){
+parts.push({
+x,y,
+vx:(Math.random()-0.5)*7,
+vy:(Math.random()-0.5)*7,
+life:70
+});
+}
+}
+animate();
+}
+
+function animate(){
+ctx.fillStyle="rgba(0,0,0,.25)";
+ctx.fillRect(0,0,c.width,c.height);
+parts.forEach(p=>{
+p.x+=p.vx;
+p.y+=p.vy;
+p.vy+=0.03;
+p.life--;
+ctx.fillStyle="hsl("+Math.random()*360+",100%,60%)";
+ctx.fillRect(p.x,p.y,3,3);
+});
+parts=parts.filter(p=>p.life>0);
+if(parts.length>0) requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
